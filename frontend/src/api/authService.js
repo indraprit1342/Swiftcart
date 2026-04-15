@@ -1,0 +1,25 @@
+import API from './axios';
+
+export const loginUser = async (email, password) => {
+ const { data } = await API.post('/auth/login', { email, password });
+ return data;
+};
+
+export const registerUser = async (name, email, password) => {
+ const { data } = await API.post('/auth/register', { name, email, password });
+ return data;
+};
+
+export const logoutUser = async () => {
+ await API.post('/auth/logout');
+};
+
+export const getUserProfile = async () => {
+ const { data } = await API.get('/auth/profile');
+ return data;
+};
+
+export const updateUserProfile = async (userData) => {
+ const { data } = await API.put('/auth/profile', userData);
+ return data;
+};
